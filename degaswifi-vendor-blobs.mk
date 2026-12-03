@@ -83,7 +83,6 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/degaswifi/proprietary/system/etc/lsi3h5_video_tuning.data:system/etc/lsi3h5_video_tuning.data \
     vendor/samsung/degaswifi/proprietary/system/etc/lsi3h7_still_tuning.data:system/etc/lsi3h7_still_tuning.data \
     vendor/samsung/degaswifi/proprietary/system/etc/lsi3h7_video_tuning.data:system/etc/lsi3h7_video_tuning.data \
-    vendor/samsung/degaswifi/proprietary/system/etc/media_codecs.xml:system/etc/media_codecs.xml \
     vendor/samsung/degaswifi/proprietary/system/etc/media_profiles.xml:system/etc/media_profiles.xml \
     vendor/samsung/degaswifi/proprietary/system/etc/mrvl_agps_default.conf:system/etc/mrvl_agps_default.conf \
     vendor/samsung/degaswifi/proprietary/system/etc/mrvl_gps_platform.conf:system/etc/mrvl_gps_platform.conf \
@@ -121,19 +120,13 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/degaswifi/proprietary/system/lib/hw/audio_policy.mrvl.so:system/lib/hw/audio_policy.mrvl.so \
     vendor/samsung/degaswifi/proprietary/system/lib/hw/camera.mrvl.so:system/lib/hw/camera.mrvl.so \
     vendor/samsung/degaswifi/proprietary/system/lib/hw/consumerir.mrvl.so:system/lib/hw/consumerir.mrvl.so \
-    vendor/samsung/degaswifi/proprietary/system/lib/hw/gralloc.mrvl.so:system/lib/hw/gralloc.mrvl.so \
-    vendor/samsung/degaswifi/proprietary/system/lib/hw/hwcomposer.mrvl.so:system/lib/hw/hwcomposer.mrvl.so \
     vendor/samsung/degaswifi/proprietary/system/lib/hw/power.mrvl.so:system/lib/hw/power.mrvl.so \
     vendor/samsung/degaswifi/proprietary/system/lib/hw/sensors.mrvl.so:system/lib/hw/sensors.mrvl.so \
-    vendor/samsung/degaswifi/proprietary/system/lib/libGAL.so:system/lib/libGAL.so \
     vendor/samsung/degaswifi/proprietary/system/lib/libGLESv2SC.so:system/lib/libGLESv2SC.so \
-    vendor/samsung/degaswifi/proprietary/system/lib/libHWComposerGC.so:system/lib/libHWComposerGC.so \
-    vendor/samsung/degaswifi/proprietary/system/lib/libMarvellWireless.so:system/lib/libMarvellWireless.so \
     vendor/samsung/degaswifi/proprietary/system/lib/libMrvlOmx.so:system/lib/libMrvlOmx.so \
     vendor/samsung/degaswifi/proprietary/system/lib/libacoustic.so:system/lib/libacoustic.so \
     vendor/samsung/degaswifi/proprietary/system/lib/libagps_hal.so:system/lib/libagps_hal.so \
     vendor/samsung/degaswifi/proprietary/system/lib/libcameraengine.so:system/lib/libcameraengine.so \
-    vendor/samsung/degaswifi/proprietary/system/lib/libgcu.so:system/lib/libgcu.so \
     vendor/samsung/degaswifi/proprietary/system/lib/libgpucsc.so:system/lib/libgpucsc.so \
     vendor/samsung/degaswifi/proprietary/system/lib/libgputex.so:system/lib/libgputex.so \
     vendor/samsung/degaswifi/proprietary/system/lib/libion.so:system/lib/libion.so \
@@ -145,6 +138,7 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/degaswifi/proprietary/system/lib/libseccameracore.so:system/lib/libseccameracore.so \
     vendor/samsung/degaswifi/proprietary/system/lib/libsoundalive.so:system/lib/libsoundalive.so \
     vendor/samsung/degaswifi/proprietary/system/lib/libsoundspeed.so:system/lib/libsoundspeed.so \
+    vendor/samsung/degaswifi/proprietary/system/lib/libstlport.so:system/lib/libstlport.so \
     vendor/samsung/degaswifi/proprietary/system/lib/libwvm.so:system/lib/libwvm.so \
     vendor/samsung/degaswifi/proprietary/system/usr/idc/Synaptics_HID_TouchPad.idc:system/usr/idc/Synaptics_HID_TouchPad.idc \
     vendor/samsung/degaswifi/proprietary/system/usr/idc/elan-ts.idc:system/usr/idc/elan-ts.idc \
@@ -153,12 +147,10 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/degaswifi/proprietary/system/vendor/etc/audio_effects.conf:system/vendor/etc/audio_effects.conf \
     vendor/samsung/degaswifi/proprietary/system/vendor/lib/hw/lights.mrvl.so:system/vendor/lib/hw/lights.mrvl.so \
     vendor/samsung/degaswifi/proprietary/system/vendor/lib/libWVStreamControlAPI_L3.so:system/vendor/lib/libWVStreamControlAPI_L3.so \
-    vendor/samsung/degaswifi/proprietary/system/vendor/lib/libbt-vendor.so:system/vendor/lib/libbt-vendor.so \
     vendor/samsung/degaswifi/proprietary/system/vendor/lib/libwvdrm_L3.so:system/vendor/lib/libwvdrm_L3.so \
     vendor/samsung/degaswifi/proprietary/system/vendor/lib/mediadrm/libwvdrmengine.so:system/vendor/lib/mediadrm/libwvdrmengine.so \
     vendor/samsung/degaswifi/proprietary/system/vendor/media/LMspeed_508.emd:system/vendor/media/LMspeed_508.emd \
     vendor/samsung/degaswifi/proprietary/system/vendor/media/PFFprec_600.emd:system/vendor/media/PFFprec_600.emd \
-    vendor/samsung/degaswifi/proprietary/system/bin/MarvellWirelessDaemon:system/bin/MarvellWirelessDaemon \
     vendor/samsung/degaswifi/proprietary/system/bin/at_distributor:system/bin/at_distributor \
     vendor/samsung/degaswifi/proprietary/system/bin/backup_log.sh:system/bin/backup_log.sh \
     vendor/samsung/degaswifi/proprietary/system/bin/createsystemfile:system/bin/createsystemfile \
@@ -517,5 +509,42 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/degaswifi/proprietary/system/lib/libwebp_android.so:system/lib/libwebp_android.so \
     vendor/samsung/degaswifi/proprietary/system/lib/libwtpsp.so:system/lib/libwtpsp.so \
     vendor/samsung/degaswifi/proprietary/system/lib/libwtpsp_ss.so:system/lib/libwtpsp_ss.so \
-    vendor/samsung/degaswifi/proprietary/system/lib/libxml2.so:system/lib/libxml2.so \
     vendor/samsung/degaswifi/proprietary/system/lib/xlfcore.jar:system/lib/xlfcore.jar
+
+# Vivante GPU userspace dependency
+PRODUCT_COPY_FILES += \
+    vendor/samsung/degaswifi/proprietary/system/lib/libGAL.so:system/lib/libGAL.so
+
+# The stock libxml2 was built against ICU 51; use Nougat's ICU 56-compatible module.
+PRODUCT_PACKAGES += \
+    libxml2
+
+# One owner for the derived Samsung HAL. The original remains unmodified.
+# Its sole instruction correction opens gssp_record read-only, not O_RDWR.
+PRODUCT_COPY_FILES := $(filter-out %:system/lib/hw/audio.primary.mrvl.so,$(PRODUCT_COPY_FILES))
+PRODUCT_PACKAGES += audio.primary.mrvl
+
+# Marvell ALSA codec control plugin
+PRODUCT_COPY_FILES += \
+    vendor/samsung/degaswifi/proprietary/system/usr/lib/alsa-lib/libasound_module_ctl_codec.so:system/usr/lib/alsa-lib/libasound_module_ctl_codec.so
+
+PRODUCT_COPY_FILES += vendor/samsung/degaswifi/proprietary/system/lib/libVSC.so:system/lib/libVSC.so
+
+PRODUCT_COPY_FILES += vendor/samsung/degaswifi/proprietary/system/lib/libGLSLC.so:system/lib/libGLSLC.so
+
+# Galcore5 experiment: libGAL has one owner (the prebuilt module). The active
+# donor GLES2 uses libGLSLC/libVSC, not the legacy GLESv2SC compiler. The source
+# framebuffer-only HWC has no libHWComposerGC consumer. Keep the blobs on disk
+# for restoration, but do not mix either legacy library into this package.
+ifeq ($(TARGET_DEGAS_GALCORE_VERSION),5x)
+PRODUCT_COPY_FILES := $(filter-out \
+    %:system/lib/libGAL.so \
+    %:system/lib/libgpucsc.so \
+    %:system/lib/libgputex.so \
+    %:system/lib/egl/libGLES_android.so \
+    %:system/lib/libHWComposerGC.so \
+    %:system/lib/libGLESv2SC.so,$(PRODUCT_COPY_FILES))
+PRODUCT_PACKAGES := $(filter-out libHWComposerGC libGLESv2SC,$(PRODUCT_PACKAGES))
+# Native Nougat libagl owns the software fallback; vendor GPU blobs stay matched.
+PRODUCT_PACKAGES += libGAL libgcu libgpucsc libgputex libGLES_android
+endif

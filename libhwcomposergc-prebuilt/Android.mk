@@ -1,0 +1,12 @@
+LOCAL_PATH := $(call my-dir)
+
+ifneq ($(TARGET_DEGAS_GALCORE_VERSION),5x)
+include $(CLEAR_VARS)
+LOCAL_MODULE := libHWComposerGC
+LOCAL_MODULE_CLASS := SHARED_LIBRARIES
+LOCAL_MODULE_SUFFIX := .so
+LOCAL_SRC_FILES := ../proprietary/system/lib/libHWComposerGC.so
+LOCAL_MODULE_TAGS := optional
+LOCAL_MODULE_PATH := $(TARGET_OUT_SHARED_LIBRARIES)
+include $(BUILD_PREBUILT)
+endif
