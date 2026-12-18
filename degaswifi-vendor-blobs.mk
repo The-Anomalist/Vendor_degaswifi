@@ -119,7 +119,6 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/degaswifi/proprietary/system/lib/hw/audio_path.vt.mrvl.so:system/lib/hw/audio_path.vt.mrvl.so \
     vendor/samsung/degaswifi/proprietary/system/lib/hw/audio_policy.mrvl.so:system/lib/hw/audio_policy.mrvl.so \
     vendor/samsung/degaswifi/proprietary/system/lib/hw/camera.mrvl.so:system/lib/hw/camera.mrvl.so \
-    vendor/samsung/degaswifi/proprietary/system/lib/hw/consumerir.mrvl.so:system/lib/hw/consumerir.mrvl.so \
     vendor/samsung/degaswifi/proprietary/system/lib/hw/power.mrvl.so:system/lib/hw/power.mrvl.so \
     vendor/samsung/degaswifi/proprietary/system/lib/hw/sensors.mrvl.so:system/lib/hw/sensors.mrvl.so \
     vendor/samsung/degaswifi/proprietary/system/lib/libGLESv2SC.so:system/lib/libGLESv2SC.so \
