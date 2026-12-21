@@ -34,7 +34,7 @@ def inventory(root):
     return result
 
 
-def normalize(data):
+def normalize(data, *, nougat=False):
     root = ET.fromstring(data)
     if root.tag != "MediaCodecs" or root.attrib:
         raise ValueError("unexpected codec root")
@@ -68,9 +68,27 @@ def normalize(data):
             section.remove(codec)
     if inventory(root) != before:
         raise ValueError("codec inventory changed")
+    if nougat:
+        decoders = root.find("Decoders")
+        # Keep the vendor fallbacks, but prefer the Nougat software paths
+        # for AVC output surfaces and AAC streams.
+        for name in ("OMX.google.aac.decoder", "OMX.google.h264.decoder"):
+            codec = decoders.find(f"MediaCodec[@name='{name}']")
+            if codec is None:
+                raise ValueError(f"missing software decoder: {name}")
+            decoders.remove(codec)
+            decoders.insert(0, codec)
+        if "OMX.google.opus.decoder" in all_names:
+            raise ValueError("duplicate Opus decoder")
+        opus = ET.SubElement(decoders, "MediaCodec",
+                             name="OMX.google.opus.decoder", type="audio/opus")
+        # Match frameworks/av's media_codecs_google_audio.xml.
+        ET.SubElement(opus, "Limit", name="channel-count", max="8")
+        ET.SubElement(opus, "Limit", name="sample-rate", ranges="48000")
+        ET.SubElement(opus, "Limit", name="bitrate", range="6000-510000")
     ET.indent(root, space="    ")
     notice = (b'<?xml version="1.0" encoding="utf-8"?>\n'
-              b'<!-- Derived from the preserved vendor inventory; only duplicate names merged.\n'
+              b'<!-- Derived from the preserved vendor inventory for Degas.\n'
               b'     Copyright (C) 2012 The Android Open Source Project, Apache-2.0. -->\n')
     return notice + ET.tostring(root, encoding="utf-8") + b"\n"
 
@@ -81,7 +99,7 @@ def main():
     data = Path(sys.argv[1]).read_bytes()
     if hashlib.sha256(data).hexdigest() != SOURCE_SHA256:
         raise SystemExit("unrecognized vendor codec inventory; refusing transformation")
-    result = normalize(data)
+    result = normalize(data, nougat=True)
     target = Path(sys.argv[2])
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(result)

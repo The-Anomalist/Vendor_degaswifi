@@ -65,7 +65,17 @@ class CodecNormalization(unittest.TestCase):
             output = directory / "fixed.xml"
             subprocess.run([sys.executable, str(HERE / "normalize_codecs.py"),
                             str(SOURCE), str(output)], check=True)
-            self.assertEqual(output.read_bytes(), module.normalize(SOURCE.read_bytes()))
+            self.assertEqual(output.read_bytes(), module.normalize(SOURCE.read_bytes(), nougat=True))
+            root = ET.parse(output).getroot()
+            decoders = root.find("Decoders")
+            names = [c.get("name") for c in decoders]
+            self.assertEqual(names[:2], ["OMX.google.h264.decoder", "OMX.google.aac.decoder"])
+            self.assertEqual(names.count("OMX.google.opus.decoder"), 1)
+            opus = decoders.find("MediaCodec[@name='OMX.google.opus.decoder']")
+            self.assertEqual(opus.get("type"), "audio/opus")
+            self.assertEqual(opus.find("Limit[@name='sample-rate']").get("ranges"), "48000")
+            decoders.remove(opus)
+            self.assertEqual(module.inventory(root), module.inventory(ET.parse(SOURCE).getroot()))
             bad = directory / "changed.xml"
             bad.write_bytes(SOURCE.read_bytes() + b"\n")
             output.unlink()
